@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdrhman | عبدالرحمن</title>
+<meta name="description" content="Web builder and digital storyteller from Libya. Multilingual, mobile-first websites and AI-assisted storytelling from the Sahara.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf6f0;
+    --surface: #ffffff;
+    --text: #1f1a14;
+    --muted: #6b6157;
+    --accent: #b5541c;
+    --accent-soft: #f3e3d6;
+    --border: #e8dfd4;
+    --shadow: 0 4px 20px rgba(60, 40, 20, 0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #15120f;
+    --surface: #1f1b17;
+    --text: #f3ede6;
+    --muted: #b3a89b;
+    --accent: #e08a4f;
+    --accent-soft: #3a2a1e;
+    --border: #322b24;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    transition: background .3s, color .3s;
+  }
+  html[lang="en"] body { font-family: "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif; line-height: 1.65; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-weight: 700; font-size: 1.1rem; letter-spacing: .5px; }
+  .logo span { color: var(--accent); }
+  .controls { display: flex; gap: 8px; }
+  .controls button {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 999px; padding: 6px 14px; font: inherit; font-size: .9rem; cursor: pointer;
+  }
+  .controls button:hover { border-color: var(--accent); }
+
+  .hero { padding: 72px 0 48px; }
+  .hero h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.2; margin-bottom: 16px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { font-size: 1.15rem; color: var(--muted); max-width: 640px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .tag { background: var(--accent-soft); color: var(--accent); padding: 4px 12px; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+
+  section { padding: 40px 0; }
+  h2 { font-size: 1.5rem; margin-bottom: 20px; }
+  h2::after { content: ""; display: block; width: 48px; height: 3px; background: var(--accent); margin-top: 8px; border-radius: 2px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+  }
+  .card h3 { font-size: 1.15rem; }
+  .card p { color: var(--muted); font-size: .98rem; flex: 1; }
+  .card .meta { font-size: .85rem; color: var(--accent); font-weight: 600; }
+  .card a {
+    align-self: flex-start; color: var(--accent); text-decoration: none; font-weight: 600;
+    border-bottom: 2px solid transparent;
+  }
+  .card a:hover { border-bottom-color: var(--accent); }
+
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill { border: 1px solid var(--border); background: var(--surface); padding: 8px 14px; border-radius: 10px; }
+
+  footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--muted); font-size: .9rem; }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  [data-lang] { display: none; }
+  html[lang="ar"] [data-lang="ar"], html[lang="en"] [data-lang="en"] { display: revert; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="logo">Abdrhman<span>.</span></div>
+    <div class="controls">
+      <button id="langBtn" type="button" aria-label="Switch language">EN</button>
+      <button id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-lang="ar">مرحبا، أنا <span>عبدالرحمن</span></h1>
+    <h1 data-lang="en">Hi, I'm <span>Abdrhman</span></h1>
+    <p data-lang="ar">مطوّر مواقع وصانع محتوى رقمي من ليبيا. أبني مواقع متعددة اللغات تشتغل أولا على الهاتف، وأستخدم أدوات الذكاء الاصطناعي لرواية قصص الصحراء.</p>
+    <p data-lang="en">Web builder and digital storyteller from Libya. I build multilingual, mobile-first websites and use AI tools to tell stories from the Sahara.</p>
+    <div class="tags">
+      <span class="tag">HTML · CSS · JS</span>
+      <span class="tag" data-lang="ar">مواقع متعددة اللغات</span>
+      <span class="tag" data-lang="en">Multilingual sites</span>
+      <span class="tag" data-lang="ar">دعم العربية RTL</span>
+      <span class="tag" data-lang="en">Arabic RTL</span>
+      <span class="tag" data-lang="ar">فيديو بالذكاء الاصطناعي</span>
+      <span class="tag" data-lang="en">AI video</span>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2 data-lang="ar">أعمالي</h2>
+    <h2 data-lang="en">Work</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="meta">TOLERANCE FEZZAN</div>
+        <h3 data-lang="ar">منصة أخبار متعددة اللغات</h3>
+        <h3 data-lang="en">Multilingual news platform</h3>
+        <p data-lang="ar">منصة أخبار لجنوب ليبيا والساحل بسبع لغات، مصممة للهاتف مع وضع ليلي وبحث.</p>
+        <p data-lang="en">A news platform for southern Libya and the Sahel in seven languages, built for phones with dark mode and search.</p>
+        <a href="https://tolerancefezzan.ly" target="_blank" rel="noopener"><span data-lang="ar">زيارة الموقع</span><span data-lang="en">Visit site</span> ↗</a>
+      </article>
+      <article class="card">
+        <div class="meta">saharapublish.com</div>
+        <h3 data-lang="ar">موقع دار نشر</h3>
+        <h3 data-lang="en">Publishing house website</h3>
+        <p data-lang="ar">إدارة وتطوير موقع دار نشر الصحراء الكبرى.</p>
+        <p data-lang="en">Managing and improving the website of a Sahara-focused publishing house.</p>
+        <a href="https://saharapublish.com" target="_blank" rel="noopener"><span data-lang="ar">زيارة الموقع</span><span data-lang="en">Visit site</span> ↗</a>
+      </article>
+      <article class="card">
+        <div class="meta">bimpoint.ly</div>
+        <h3 data-lang="ar">موقع شركة</h3>
+        <h3 data-lang="en">Company website</h3>
+        <p data-lang="ar">إدارة موقع شركة BIMPoint وبريد النطاق.</p>
+        <p data-lang="en">Managing the BIMPoint company website and domain email.</p>
+        <a href="https://bimpoint.ly" target="_blank" rel="noopener"><span data-lang="ar">زيارة الموقع</span><span data-lang="en">Visit site</span> ↗</a>
+      </article>
+      <article class="card">
+        <div class="meta" data-lang="ar">قصص الصحراء</div>
+        <div class="meta" data-lang="en">Sahara stories</div>
+        <h3 data-lang="ar">فيديو ورسوم متحركة</h3>
+        <h3 data-lang="en">Video and animation</h3>
+        <p data-lang="ar">أفلام قصيرة ورسوم متحركة عن ثقافات الصحراء، باستخدام Blender وأدوات الذكاء الاصطناعي.</p>
+        <p data-lang="en">Short films and animation about Sahara cultures, made with Blender and AI tools.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 data-lang="ar">الأدوات</h2>
+    <h2 data-lang="en">Tools</h2>
+    <div class="skills">
+      <span class="skill">HTML</span>
+      <span class="skill">CSS</span>
+      <span class="skill">JavaScript</span>
+      <span class="skill">Firebase Hosting</span>
+      <span class="skill">cPanel</span>
+      <span class="skill">Blender</span>
+      <span class="skill">GitHub Pages</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-lang="ar">صُنع بعناية في ليبيا · </span>
+    <span data-lang="en">Made with care in Libya · </span>
+    <a href="https://github.com/Kodeabdo" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var langBtn = document.getElementById("langBtn");
+    var themeBtn = document.getElementById("themeBtn");
+
+    function setLang(lang) {
+      root.lang = lang;
+      root.dir = lang === "ar" ? "rtl" : "ltr";
+      langBtn.textContent = lang === "ar" ? "EN" : "عربي";
+      try { localStorage.setItem("lang", lang); } catch (e) {}
+    }
+    function setTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      try { localStorage.setItem("theme", theme); } catch (e) {}
+    }
+
+    var savedLang = null, savedTheme = null;
+    try { savedLang = localStorage.getItem("lang"); savedTheme = localStorage.getItem("theme"); } catch (e) {}
+    setLang(savedLang || "ar");
+    setTheme(savedTheme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+
+    langBtn.addEventListener("click", function () { setLang(root.lang === "ar" ? "en" : "ar"); });
+    themeBtn.addEventListener("click", function () { setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"); });
+  })();
+</script>
+</body>
+</html>
